@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
             cursorGlow.style.top = e.clientY + 'px';
         });
 
-        const interactiveElements = document.querySelectorAll('a, button, .character-card, .movie-card, .gallery-item');
+        const interactiveElements = document.querySelectorAll('a, button, .character-card, .movie-card');
 
         interactiveElements.forEach(el => {
             el.addEventListener('mouseenter', () => {
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // ========================================
     // SCROLL REVEAL ANIMATIONS
     // ========================================
-    const revealElements = document.querySelectorAll('.about-card, .movie-card, .character-card, .gallery-item, .section-header');
+    const revealElements = document.querySelectorAll('.about-card, .movie-card, .character-card, .section-header');
 
     const revealOnScroll = () => {
         revealElements.forEach(el => {
@@ -172,88 +172,12 @@ document.addEventListener('DOMContentLoaded', function() {
     animateStats();
 
     // ========================================
-    // GALLERY FILTERING
+    // GALLERY FILTERING - REMOVED (Gallery section deleted)
     // ========================================
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const galleryItems = document.querySelectorAll('.gallery-item');
-
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const filterValue = btn.getAttribute('data-filter');
-
-            galleryItems.forEach(item => {
-                if (filterValue === 'all') {
-                    item.style.display = 'block';
-                    setTimeout(() => {
-                        item.style.opacity = '1';
-                        item.style.transform = 'scale(1)';
-                    }, 50);
-                } else {
-                    const category = item.getAttribute('data-category');
-                    if (category === filterValue) {
-                        item.style.display = 'block';
-                        setTimeout(() => {
-                            item.style.opacity = '1';
-                            item.style.transform = 'scale(1)';
-                        }, 50);
-                    } else {
-                        item.style.opacity = '0';
-                        item.style.transform = 'scale(0.8)';
-                        setTimeout(() => {
-                            item.style.display = 'none';
-                        }, 300);
-                    }
-                }
-            });
-        });
-    });
 
     // ========================================
-    // LIGHTBOX FUNCTIONALITY
+    // LIGHTBOX FUNCTIONALITY - REMOVED (Gallery section deleted)
     // ========================================
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = lightbox ? lightbox.querySelector('img') : null;
-    const lightboxClose = document.querySelector('.lightbox-close');
-    const galleryImages = document.querySelectorAll('.gallery-item');
-
-    if (lightbox && lightboxImg) {
-        galleryImages.forEach(item => {
-            item.addEventListener('click', () => {
-                const galleryImage = item.querySelector('.gallery-image');
-                const bgStyle = galleryImage.style.background;
-
-                lightboxImg.style.background = bgStyle || '';
-                lightboxImg.src = '';
-
-                lightbox.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            });
-        });
-
-        if (lightboxClose) {
-            lightboxClose.addEventListener('click', closeLightbox);
-        }
-
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) {
-                closeLightbox();
-            }
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-                closeLightbox();
-            }
-        });
-
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-    }
 
     // ========================================
     // PARALLAX EFFECT FOR HERO SECTION
