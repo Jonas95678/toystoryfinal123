@@ -1805,130 +1805,6 @@
     }
 
     /* ========================================
-    GALLERY SECTION - PIXAR SHOWCASE
-    ======================================== */
-    .gallery-section {
-        padding: 4rem 0;
-        position: relative;
-    }
-
-    .gallery-filters {
-        display: flex;
-        justify-content: center;
-        gap: 0.75rem;
-        margin-bottom: 2.5rem;
-        flex-wrap: wrap;
-    }
-
-    .filter-btn {
-        background: var(--glass-bg);
-        backdrop-filter: var(--glass-blur);
-        border: 1px solid var(--glass-border);
-        color: var(--text-cream);
-        padding: 0.65rem 1.5rem;
-        border-radius: 50px;
-        font-weight: 600;
-        font-size: 0.9rem;
-        cursor: pointer;
-        transition: var(--transition-fast);
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-        background: var(--gradient-woody);
-        color: var(--text-dark);
-        border-color: transparent;
-        transform: translateY(-3px);
-        box-shadow: 0 10px 30px rgba(244, 197, 66, 0.4);
-    }
-
-    .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 1.25rem;
-    }
-
-    .gallery-item {
-        position: relative;
-        border-radius: var(--radius-large);
-        overflow: hidden;
-        cursor: pointer;
-        aspect-ratio: 4/3;
-        transition: var(--transition-fast);
-    }
-
-    .gallery-item.large {
-        grid-column: span 2;
-        aspect-ratio: 16/9;
-    }
-
-    .gallery-image {
-        width: 100%;
-        height: 100%;
-        background-size: cover;
-        background-position: center;
-        transition: var(--transition-fast);
-    }
-
-    /* Placeholder backgrounds using gradients */
-    .movie-bg-1 { background: linear-gradient(135deg, #1a2744 0%, #F4C542 100%); }
-    .movie-bg-2 { background: linear-gradient(135deg, #2ECC71 0%, #1a2744 100%); }
-    .movie-bg-3 { background: linear-gradient(135deg, #9B59B6 0%, #D9381E 100%); }
-    .character-bg-1 { background: linear-gradient(135deg, #F4C542 0%, #D9381E 50%, #1a2744 100%); }
-    .character-bg-2 { background: linear-gradient(135deg, #2ECC71 0%, #9B59B6 50%, #1a2744 100%); }
-    .behind-bg-1 { background: linear-gradient(135deg, #1a2744 0%, #ffb347 50%, #1a2744 100%); }
-
-    .gallery-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(10, 22, 40, 0.8);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        transition: var(--transition-fast);
-    }
-
-    .gallery-overlay i {
-        font-size: 3rem;
-        color: var(--warm-gold);
-        transform: scale(0);
-        transition: var(--transition-fast);
-    }
-
-    .gallery-item:hover .gallery-overlay {
-        opacity: 1;
-    }
-
-    .gallery-item:hover .gallery-overlay i {
-        transform: scale(1);
-    }
-
-    .gallery-item:hover .gallery-image {
-        transform: scale(1.1);
-    }
-
-    .gallery-caption {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        padding: 1.5rem;
-        background: linear-gradient(to top, rgba(10, 22, 40, 0.95), transparent);
-        color: var(--text-cream);
-        font-weight: 600;
-        transform: translateY(100%);
-        transition: var(--transition-fast);
-    }
-
-    .gallery-item:hover .gallery-caption {
-        transform: translateY(0);
-    }
-
-    /* ========================================
     FOOTER - TOY CHEST ENVIRONMENT
     ======================================== */
     .footer-section {
@@ -2143,67 +2019,6 @@
     }
 
     /* ========================================
-    LIGHTBOX MODAL
-    ======================================== */
-    .lightbox {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100vh;
-        background: rgba(10, 22, 40, 0.95);
-        backdrop-filter: blur(10px);
-        z-index: 10000;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    }
-
-    .lightbox.active {
-        display: flex;
-        opacity: 1;
-    }
-
-    .lightbox-close {
-        position: absolute;
-        top: 2rem;
-        right: 2rem;
-        width: 50px;
-        height: 50px;
-        background: var(--glass-bg);
-        backdrop-filter: var(--glass-blur);
-        border: 1px solid var(--glass-border);
-        border-radius: 50%;
-        color: var(--warm-gold);
-        font-size: 2rem;
-        cursor: pointer;
-        transition: var(--transition-fast);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .lightbox-close:hover {
-        background: var(--gradient-woody);
-        color: var(--text-dark);
-        transform: rotate(90deg);
-    }
-
-    .lightbox-content {
-        max-width: 90%;
-        max-height: 90%;
-    }
-
-    .lightbox-content img {
-        max-width: 100%;
-        max-height: 80vh;
-        border-radius: var(--radius-large);
-        box-shadow: var(--shadow-strong);
-    }
-
-    /* ========================================
     SCROLL REVEAL ANIMATIONS
     ======================================== */
     .reveal {
@@ -2322,11 +2137,6 @@
             margin-bottom: 1.5rem;
         }
 
-        /* Gallery */
-        .gallery-item.large {
-            grid-column: span 1;
-        }
-
         /* Footer */
         .footer-grid {
             grid-template-columns: 1fr;
@@ -2360,10 +2170,6 @@
 
         .movies-grid,
         .characters-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .gallery-grid {
             grid-template-columns: 1fr;
         }
 
